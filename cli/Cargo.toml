@@ -1,0 +1,29 @@
+[package]
+name = "xeo-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+gateway-preflight = []
+libpq = ["dep:xeo-postgres", "xeo-postgres/libpq"]
+
+[dependencies]
+xeo-compiler = { path = "../compiler" }
+xeo-postgres = {path = "../runtime/postgres", optional = true}
+
+[[bin]]
+name = "butr"
+path = "src/main.rs"
+
+[[bin]]
+name = "butrc"
+path = "src/compiler.rs"
+
+# Opt-in read-only administrator preflight, not an application capability.
+[[bin]]
+name = "xeo-gateway-provision"
+path = "src/gateway_provision.rs"
+required-features = ["gateway-preflight"]

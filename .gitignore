@@ -1,0 +1,11 @@
+/target/
+/build/
+*.o
+*.s
+*.security.json
+*.verification.json
+/validation/results/
+
+/examples/build/
+
+/examples/**/build/
